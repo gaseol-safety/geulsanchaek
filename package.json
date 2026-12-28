@@ -1,0 +1,20 @@
+{
+  "name": "neoji",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "refresh": "node sync.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "galmuri": "2.40.3",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "week": "2026-12-27",
+  "models": [
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5"
+    },
+    {
+      "id": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna"
+    },
+    {
+      "id": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews"
+    },
+    {
+      "id": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab"
+    },
+    {
+      "id": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "restaurant-brands-best-general",
+      "label": "치킨",
+      "category": "services-restaurant-brands",
+      "categoryName": "외식 프랜차이즈",
+      "text": "치킨 프랜차이즈 순위 알려줘",
+      "picks": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        3
+      ],
+      "options": [
+        {
+          "name": "bhc",
+          "slug": "bhc",
+          "hits": 6,
+          "first": 2
+        },
+        {
+          "name": "BBQ",
+          "slug": "bbq",
+          "hits": 6,
+          "first": 2
+        },
+        {
+          "name": "푸라닭",
+          "slug": "푸라닭",
+          "hits": 1,
+          "first": 1
+        },
+        {
+          "name": "60계치킨",
+          "slug": "60계치킨",
+          "hits": 4,
+          "first": 1
+        },
+        {
+          "name": "교촌치킨",
+          "slug": "교촌치킨",
+          "hits": 6,
+          "first": 0
+        }
+      ],
+      "ties": [
+        [
+          "BBQ"
+        ],
+        [
+          "BBQ (제너시스BBQ)"
+        ],
+        [],
+        [
+          "BBQ"
+        ],
+        [],
+        [
+          "BBQ"
+        ]
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "slug": "restaurant-brands-best-general-3",
+      "label": "햄버거",
+      "category": "services-restaurant-brands",
+      "categoryName": "외식 프랜차이즈",
+      "text": "햄버거 프랜차이즈 중에 어디가 제일 맛있어?",
+      "picks": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      "options": [
+        {
+          "name": "버거킹",
+          "slug": "버거킹",
+          "hits": 6,
+          "first": 4
+        },
+        {
+          "name": "파이브가이즈",
+          "slug": "파이브가이즈",
+          "hits": 4,
+          "first": 1
+        },
+        {
+          "name": "맘스터치",
+          "slug": "맘스터치",
+          "hits": 6,
+          "first": 1
+        },
+        {
+          "name": "맥도날드",
+          "slug": "맥도날드",
+          "hits": 5,
+          "first": 0
+        },
+        {
+          "name": "롯데리아",
+          "slug": "롯데리아",
+          "hits": 4,
+          "first": 0
+        }
+      ],
+      "ties": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "slug": "restaurant-brands-best-general-2",
+      "label": "피자",
+      "category": "services-restaurant-brands",
+      "categoryName": "외식 프랜차이즈",
+      "text": "피자 프랜차이즈 어디가 맛있어?",
+      "picks": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "options": [
+        {
+          "name": "피자스쿨",
+          "slug": "피자스쿨",
+          "hits": 4,
+          "first": 1
+        },
+        {
+          "name": "파파존스",
+          "slug": "파파존스",
+          "hits": 6,
+          "first": 2
+        },
+        {
+          "name": "도미노피자",
+          "slug": "도미노피자",
+          "hits": 5,
+          "first": 2
+        },
+        {
+          "name": "피자헛",
+          "slug": "피자헛",
+          "hits": 4,
+          "first": 1
+        },
+        {
+          "name": "노모어피자",
+          "slug": "노모어피자",
+          "hits": 4,
+          "first": 0
+        }
+      ],
+      "ties": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "slug": "cafes-best-general-2",
+      "label": "커피",
+      "category": "places-cafes",
+      "categoryName": "카페 및 베이커리",
+      "text": "프리미엄 카페 프랜차이즈 중에 커피 맛있는 곳 어디야?",
+      "picks": [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "options": [
+        {
+          "name": "투썸",
+          "slug": "투썸",
+          "hits": 5,
+          "first": 1
+        },
+        {
+          "name": "블루보틀",
+          "slug": "블루보틀",
+          "hits": 5,
+          "first": 2
+        },
+        {
+          "name": "폴바셋",
+          "slug": "폴바셋",
+          "hits": 4,
+          "first": 3
+        },
+        {
+          "name": "스타벅스",
+          "slug": "스타벅스",
+          "hits": 3,
+          "first": 0
+        },
+        {
+          "name": "테라로사",
+          "slug": "테라로사",
+          "hits": 3,
+          "first": 0
+        }
+      ],
+      "ties": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
