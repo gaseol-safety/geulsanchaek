@@ -1,0 +1,292 @@
+{
+  "week": "2026-12-27",
+  "items": [
+    {
+      "id": "bossam",
+      "label": "족발",
+      "slug": "restaurant-brands-best-general-5",
+      "text": "족발이나 보쌈 맛있는 프랜차이즈 추천해 줘",
+      "week": "2026-12-27",
+      "lines": [
+        "장충동왕족발보쌈은",
+        "족발 빼고,",
+        "장수한방족발보쌈은",
+        "보쌈 빼고."
+      ],
+      "a": {
+        "name": "장충동왕족발보쌈",
+        "slug": "장충동왕족발보쌈"
+      },
+      "b": {
+        "name": "장수한방족발보쌈",
+        "slug": "장수한방족발보쌈"
+      },
+      "bridge": {
+        "name": "더맛있는족발보쌈",
+        "slug": "더맛있는족발보쌈"
+      },
+      "left": {
+        "name": "Claude Haiku 5.5",
+        "rank": 9,
+        "via": 10
+      },
+      "right": {
+        "name": "Naver AI Briefing",
+        "rank": 5,
+        "via": 1
+      },
+      "both": 0,
+      "pairs": 40,
+      "total": 136,
+      "suffix": "족발보쌈",
+      "syllables": 26,
+      "score": 98
+    },
+    {
+      "id": "tteok",
+      "label": "떡볶이",
+      "slug": "restaurant-brands-best-general-4",
+      "text": "떡볶이 프랜차이즈 추천해 줘",
+      "week": "2026-12-27",
+      "lines": [
+        "마몽로제떡볶이는",
+        "쌀떡 빼고 밀떡,",
+        "우리할매떡볶이는",
+        "밀떡 빼고 쌀떡."
+      ],
+      "a": {
+        "name": "마몽로제떡볶이",
+        "slug": "마몽로제떡볶이"
+      },
+      "b": {
+        "name": "우리할매떡볶이",
+        "slug": "우리할매떡볶이"
+      },
+      "bridge": {
+        "name": "동대문 엽기떡볶이",
+        "slug": "동대문-엽기떡볶이"
+      },
+      "left": {
+        "name": "Claude Haiku 5.5",
+        "rank": 8,
+        "via": 1
+      },
+      "right": {
+        "name": "Google AI Overviews",
+        "rank": 4,
+        "via": 1
+      },
+      "both": 0,
+      "pairs": 4,
+      "total": 28,
+      "suffix": "떡볶이",
+      "syllables": 28,
+      "score": 64
+    },
+    {
+      "id": "mala",
+      "label": "마라탕",
+      "slug": "restaurant-brands-best-general-6",
+      "text": "마라탕 프랜차이즈 맛있는 곳 어디야?",
+      "week": "2026-12-27",
+      "lines": [
+        "라홍방마라탕은",
+        "마라 말고 마늘,",
+        "하이탠탠마라탕은",
+        "마늘 말고 마라."
+      ],
+      "a": {
+        "name": "라홍방마라탕",
+        "slug": "라홍방마라탕"
+      },
+      "b": {
+        "name": "하이탠탠마라탕",
+        "slug": "하이탠탠마라탕"
+      },
+      "bridge": {
+        "name": "탕화쿵푸마라탕",
+        "slug": "탕화쿵푸마라탕"
+      },
+      "left": {
+        "name": "Gemini 3.5 Flash-Lite",
+        "rank": 3,
+        "via": 1
+      },
+      "right": {
+        "name": "Claude Haiku 5.5",
+        "rank": 3,
+        "via": 1
+      },
+      "both": 0,
+      "pairs": 3,
+      "total": 36,
+      "suffix": "마라탕",
+      "syllables": 27,
+      "score": 61
+    },
+    {
+      "id": "pizza",
+      "label": "피자",
+      "slug": "restaurant-brands-best-general-2",
+      "text": "피자 프랜차이즈 어디가 맛있어?",
+      "week": "2026-12-27",
+      "lines": [
+        "알볼로 피자는",
+        "피클 빼고 피망,",
+        "잭슨피자는",
+        "피망 빼고 피클."
+      ],
+      "a": {
+        "name": "알볼로 피자",
+        "slug": "알볼로-피자"
+      },
+      "b": {
+        "name": "잭슨피자",
+        "slug": "잭슨피자"
+      },
+      "bridge": {
+        "name": "도미노피자",
+        "slug": "도미노피자"
+      },
+      "left": {
+        "name": "Naver AI Briefing",
+        "rank": 2,
+        "via": 3
+      },
+      "right": {
+        "name": "Gemini 3.5 Flash-Lite",
+        "rank": 11,
+        "via": 5
+      },
+      "both": 0,
+      "pairs": 10,
+      "total": 66,
+      "suffix": "피자",
+      "syllables": 23,
+      "score": 40
+    },
+    {
+      "id": "chicken",
+      "label": "치킨",
+      "slug": "restaurant-brands-best-general",
+      "text": "치킨 프랜차이즈 순위 알려줘",
+      "week": "2026-12-27",
+      "lines": [
+        "자담치킨은",
+        "닭다리 덜 달게,",
+        "네네치킨은",
+        "닭날개 더 달게."
+      ],
+      "a": {
+        "name": "자담치킨",
+        "slug": "자담치킨"
+      },
+      "b": {
+        "name": "네네치킨",
+        "slug": "네네치킨"
+      },
+      "bridge": {
+        "name": "굽네치킨",
+        "slug": "굽네치킨"
+      },
+      "left": {
+        "name": "Claude Haiku 5.5",
+        "rank": 6,
+        "via": 5
+      },
+      "right": {
+        "name": "Gemini 3.5 Flash-Lite",
+        "rank": 7,
+        "via": 5
+      },
+      "both": 0,
+      "pairs": 17,
+      "total": 66,
+      "suffix": "치킨",
+      "syllables": 22,
+      "score": 41
+    },
+    {
+      "id": "burger",
+      "label": "버거",
+      "slug": "restaurant-brands-best-general-3",
+      "text": "햄버거 프랜차이즈 중에 어디가 제일 맛있어?",
+      "week": "2026-12-27",
+      "lines": [
+        "셰이크쉑은",
+        "치즈 셋에 패티 넷,",
+        "프랭크버거는",
+        "패티 셋에 치즈 넷."
+      ],
+      "a": {
+        "name": "셰이크쉑",
+        "slug": "셰이크쉑"
+      },
+      "b": {
+        "name": "프랭크버거",
+        "slug": "프랭크버거"
+      },
+      "bridge": {
+        "name": "노브랜드 버거",
+        "slug": "노브랜드-버거"
+      },
+      "left": {
+        "name": "Google AI Overviews",
+        "rank": 2,
+        "via": 13
+      },
+      "right": {
+        "name": "Gemini 3.5 Flash-Lite",
+        "rank": 18,
+        "via": 19
+      },
+      "both": 0,
+      "pairs": 2,
+      "total": 28,
+      "suffix": "",
+      "syllables": 25,
+      "score": 7
+    },
+    {
+      "id": "cutlet",
+      "label": "돈까스",
+      "slug": "pork-cutlet-restaurant-franchises",
+      "text": "돈까스 맛있는 프랜차이즈 추천해 줘",
+      "week": "2026-12-27",
+      "lines": [
+        "임금님돈까스는",
+        "소스 따로 싸고,",
+        "금화왕돈까스는",
+        "따로 싼 소스 빼고."
+      ],
+      "a": {
+        "name": "임금님돈까스",
+        "slug": "임금님돈까스"
+      },
+      "b": {
+        "name": "금화왕돈까스",
+        "slug": "금화왕돈까스"
+      },
+      "bridge": {
+        "name": "홍익돈까스",
+        "slug": "홍익돈까스"
+      },
+      "left": {
+        "name": "Naver AI Briefing",
+        "rank": 6,
+        "via": 1
+      },
+      "right": {
+        "name": "Google AI Overviews",
+        "rank": 7,
+        "via": 2
+      },
+      "both": 0,
+      "pairs": 108,
+      "total": 190,
+      "suffix": "돈까스",
+      "syllables": 27,
+      "score": 67
+    }
+  ]
+}
