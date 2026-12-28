@@ -6,7 +6,7 @@ const root=resolve('dist/client');
 const assets={fetch(req){
  let path;try{path=resolve(root,'.'+decodeURIComponent(new URL(req.url).pathname))}catch{}
  if(!path||!path.startsWith(root+sep)||!existsSync(path)||!statSync(path).isFile())return new Response('Missing',{status:404});
- const type={'.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.js':'text/javascript','.css':'text/css','.txt':'text/plain','.mp4':'video/mp4'}[extname(path)];
+ const type={'.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.js':'text/javascript','.css':'text/css','.txt':'text/plain','.mp4':'video/mp4'}[extname(path)];
  return new Response(readFileSync(path),{headers:{'Content-Type':type||'application/octet-stream','Cache-Control':'no-store'}})
 }};
 const port=Number(process.env.PORT||4381);

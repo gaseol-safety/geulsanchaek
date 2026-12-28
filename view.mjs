@@ -1,47 +1,57 @@
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 export const fmt=s=>s.replaceAll('-','.');
-export const names=['치즈냥','개굴이','토순이','까망이','펭구','핑키','삐약이'];
+export const names=[];
 export const letters=['치킨','햄버거','피자','커피'];
 export const short=s=>s.replace(/^Naver AI Tab$/,'네이버 AI탭').replace(/^Naver AI Briefing$/,'네이버 AI 브리핑').replace(/^Google AI Overviews$/,'구글 AI 개요').replace(/^Claude .*/,'Claude').replace(/^Gemini .*/,'Gemini').replace(/^GPT-.*/,'ChatGPT');
 export const fmtModel=m=>esc(short(m.name));
 export const source=(kind,slug,label)=>`<a target="_blank" rel="noopener noreferrer" href="https://www.genrank.com/ko-kr/${kind}/${encodeURIComponent(slug)}">${esc(label)}</a>`;
 export const ref=(q,data)=>`<span class="ref">${fmt(data.week)} 측정 주 · ${source('q',q.slug,q.label+' 원문')}</span>`;
-const pixels={
- find:'M4 1h6v2H4zM2 3h2v2H2zM1 5h2v5H1zM10 3h2v2h-2zM11 5h2v5h-2zM2 10h2v2H2zM4 12h6v2H4zM10 10h3v3h-3zM12 12h3v3h-3zM14 14h2v2h-2zM5 5h3v1H6v2H5z',
- play:'M3 1h2v1h2v2h2v1h2v1h2v1h2v2h-2v1h-2v1H9v1H7v2H5v1H3z',
- volume:'M1 6h3V5h2V3h2V2h1v12H8v-1H6v-2H4v-1H1zM11 5h1v1h1v4h-1v1h-1zM13 3h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1V5h-1z',
- mute:'M0 6h3V5h2V3h2V2h1v12H7v-1H5v-2H3v-1H0zM10 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z',
- how:'M4 2h8v1h1v4h-2v1H9v2H7V7h2V6h2V4H5v2H3V3h1zM7 12h2v2H7z',
- share:'M2 6h4v4H2zM10 1h4v4h-4zM10 11h4v4h-4zM6 5h2v2H6zM8 4h2v2H8zM6 9h2v2H6zM8 10h2v2H8z',
- star:'M7 0h2v4h3v2h4v2h-4v2H9v5H7v-5H4V8H0V6h4V4h3z',
- close:'M2 2h2v2H2zM4 4h2v2H4zM6 6h4v4H6zM10 4h2v2h-2zM12 2h2v2h-2zM2 12h2v2H2zM4 10h2v2H4zM10 10h2v2h-2zM12 12h2v2h-2z'
+const paths={
+ mail:'M2.5 5h19v14h-19zM3 6l9 7 9-7M3 18l6.5-7M21 18l-6.5-7',
+ play:'M3 10l9-7 9 7v11H3zM3 10l9 6 9-6M3 21l6-7M21 21l-6-7',
+ star:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM15 5l4 4M5 15l4 4',
+ find:'M18 10a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0M16 15l5 6',
+ volume:'M3 9h4l5-4v14l-5-4H3zM15 9q3 3 0 6M18 6q6 6 0 12',
+ mute:'M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6l-6 6',
+ how:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1',
+ share:'M12 15V2M7 7l5-5 5 5M5 10H3v11h18V10h-2',
+ arrow:'M3 12h17m-6-6l6 6-6 6',
+ book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',
+ history:'M4 6v5h5M4 11a9 9 0 1 1 1.2 6M13 7v6l3 2',
+ close:'M5 5l14 14M19 5L5 19'
 };
-export const icon=i=>`<svg class="ico" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="${pixels[i]}"/></svg>`;
-export const avatar=i=>`<img class="avatar" src="/art/${i+1}.svg" alt="">`;
-export const menu=i=>`<img class="food" src="/art/m${i}.svg" alt="">`;
+export const icon=i=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[i]}"/></svg>`;
+const food=[
+ 'M7 15C1 6 12 1 17 4q7 5 0 11-6 4-10 0Zm-1-1-3 2q-3 0-2 3t3 1q3 3 4-1l2-3M12 7q3-2 5 1',
+ 'M3 10q1-7 9-7t9 7ZM2 14h6l4 2 4-2h6M3 17q0 4 4 4h10q4 0 4-4M9 6h.5m4 1h.5',
+ 'M3 6q9-7 18 0L12 22ZM5 9q7-5 14 0M11 10a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 1 1 2.8 0M13 14h.2M15 10h.2',
+ 'M3 8h14v5q0 6-7 6t-7-6zM17 9h2q6 0 2 5l-4 1M2 22h18M7 5l1-3m3 3 1-3'
+];
+export const menu=i=>`<svg class="food" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="${food[i]}"/></svg>`;
+export const avatar=i=>`<img class="avatar" src="/art/print${i%6}.svg" alt="">`;
 export const btn=(id,t,style='',other='')=>`<button data-do="${id}" class="${style}" ${other}>${t}</button>`;
-export const bar=()=>`<header><a class="logo" href="/"><img src="/art/4.svg" alt="">너<span>지?</span></a><nav>${btn('sound',icon('volume'),'square','aria-label="효과음 끄기"') }${btn('help',icon('how')+'게임 방법','info')}</nav></header>`;
+export const bar=()=>`<header><a class="logo" aria-label="너지? 첫 화면" href="/">${icon('mail')}너지<span>?</span></a><nav>${btn('solo','오늘의 추리') }${btn('history','내 기록')}${btn('help','이용 방법') }${btn('sound',icon('mute'),'square','aria-label="효과음 켜기"')}</nav></header>`;
 export function landing(data){
  return `<div class="scene">
   <div class="heading">
-   <div class="badge">${icon('star')} AI 6곳이 가린 그림 편지 ${icon('star')}</div>
-   <h1>내 <em>입맛</em>을 맞혀야<br>열리는 편지<em>!</em></h1>
+   <div class="badge">취향으로 여는 그림 편지</div>
+   <h1>내 단골을 아는<br>너에게<em>.</em></h1>
   </div>
-  <div class="line">${names.map((n,i)=>`<button class="pal" data-do="pal:${i}" aria-label="${i+1}번 ${n}의 한마디" style="--i:${i}">${avatar(i)}<span>${i+1}</span></button>`).join('')}</div>
-  <div class="shine"></div>
- </div>
- <div class="dock">
-  <p>친구가 내 단골을 맞힐 때마다<br><b>내가 그린 그림</b>이 한 조각씩 보여요.</p>
-  <div class="actions">${btn('sample',icon('play')+'한 통 열어보기','primary') }${btn('make',icon('star')+'내 편지 그리기','secondary')}</div>
-  <div class="twins">${btn('solo',icon('find')+' 오늘의 추리','plain')}${btn('change','3주간 뒤집힌 입맛','plain')}</div><div id="streak" class="minor"></div>
-  <div id="recent"></div>
- </div>`
+  <button class="hero" data-do="sample" aria-label="봉투를 열어 연습하기"><img fetchpriority="high" src="/art/letter.webp" width="1402" height="1122" alt="꽃이 그려진 편지와 붉은 밀랍으로 봉한 청록색 봉투"></button>
+  <div class="dock">
+   <p>내가 좋아하는 가게를 맞힐 때마다<br>친구에게 그림 편지가 조금씩 열려요.</p>
+   <div class="actions">${btn('make',icon('star')+'편지 쓰기','primary') }${btn('sample','한 통 열어보기'+icon('arrow'),'secondary')}</div>
+   <div id="recent"></div>
+  </div></div>
+  <section class="after"><button data-do="change" class="feature"><span class="issue">세 주의 기록</span><span>같은 편지인데, 여는 데 필요한 단서는 왜 달라질까요?</span>${icon('arrow')}</button></section>
+  <div id="streak" class="minor"></div>`
 }
-export const footer=d=>`<div class="links">${btn('facts','AI 답변 보기')}<span>·</span>${btn('history','내 기록')}<span>·</span><a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">출처 GenRank.com</a><span id="week">${fmt(d.week)} 측정 주</span></div><div id="network"></div><details class="proof"><summary>이번 주 실제 답과 출처</summary><p>${fmt(d.week)} 측정 주 · GenRank.com API · 한국어 전국</p>${d.questions.map(q=>'<p><a href="/q/'+encodeURIComponent(q.slug)+'/">'+esc(q.label)+' 대표 답</a> · '+q.options.map(o=>'<a href="/b/'+encodeURIComponent(o.slug)+'/">'+esc(o.name)+'</a>').join(' · ')+' · '+source('q',q.slug,'질문 원문')+' · <a href="/c/'+encodeURIComponent(q.category)+'/">'+esc(q.categoryName)+'</a></p>').join('')}<a href="/demo.mp4">실제로 편지 열어보기 · 시연 영상</a></details>`;
+
+export const footer=d=>`<div class="links">${btn('facts','AI 답변 보기')}<span>·</span>${btn('change','3주간 뒤집힌 입맛')}<span>·</span><a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">출처 GenRank.com</a><span id="week">${fmt(d.week)} 측정 주</span></div><div id="network"></div><details class="proof"><summary>이번 주 실제 답과 출처</summary><p>${fmt(d.week)} 측정 주 · GenRank.com API · 한국어 전국</p>${d.questions.map(q=>'<p><a href="/q/'+encodeURIComponent(q.slug)+'/">'+esc(q.label)+' 대표 답</a> · '+q.options.map(o=>'<a href="/b/'+encodeURIComponent(o.slug)+'/">'+esc(o.name)+'</a>').join(' · ')+' · '+source('q',q.slug,'질문 원문')+' · <a href="/c/'+encodeURIComponent(q.category)+'/">'+esc(q.categoryName)+'</a></p>').join('')}<a href="/demo.mp4">편지 여는 과정 보기 · 28초</a></details>`;
 export function indexList(d){
  const cats=new Map(d.questions.map(q=>[q.category,q.categoryName]));
  return [ ['/', '너지? | 내 입맛을 맞혀야 열리는 그림 편지','그림을 그리고 치킨부터 커피까지 네 가지 취향을 고르세요. 내 단골을 맞힐 때마다 AI 6곳의 실제 추천 도장이 떨어져 편지가 드러납니다.'],
- ['/play/','친구에게서 그림 편지가 왔어요 | 너지?','내가 평소 먹는 치킨과 커피, 기억나? 단골을 맞히고 그림 편지를 열어 봐.'],
+ ['/play/','친구에게서 그림 편지가 왔어요 | 너지?','우리 자주 가던 곳, 기억나? 단골을 맞히면 그림 편지가 열려요.'],
  ['/daily/','오늘의 추리 | 너지?','치킨과 피자, 햄버거, 커피. 일곱 명의 답과 오늘의 단서로 단 한 명을 찾아보세요.'],
  ...d.questions.map(q=>['/q/'+encodeURIComponent(q.slug)+'/',q.label+' 편 · '+q.text+' | 너지?',q.label+'을 고를 때 '+fmt(d.week)+' 주 AI 6곳의 답에서 가장 앞선 브랜드는? 원문과 동순위를 보고 친구에게 취향 문제를 보내 보세요.']),
  ...[...cats].map(([k,n])=>['/c/'+encodeURIComponent(k)+'/',n+' 추리 자료실 | 너지?',n+' 질문의 AI별 실제 답을 확인하고 나만의 취향 문제를 만드세요. '+fmt(d.week)+' 측정 주 자료입니다.']),
@@ -49,8 +59,8 @@ export function indexList(d){
 }
 export function facts(data,path='/',page=false){
  const ask=data.questions.filter(q=>path==='/'||path==='/q/'+encodeURIComponent(q.slug)+'/'||path==='/c/'+encodeURIComponent(q.category)+'/'||q.options.some(o=>path==='/b/'+encodeURIComponent(o.slug)+'/'));
- return `<section class="facts"><h2>AI 답변 수사첩</h2><p>출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a> · 한국어 전국 · ${fmt(data.week)} 측정 주</p>
- <p>AI 6곳의 각 답변에서 순위 숫자가 가장 작은 브랜드를 하나씩 골랐어요. 공동 순위면 API 배열의 앞쪽을 씁니다. 무작위 배역이며 실제 주문이나 인기 순위와는 달라요.</p>
+ return `<section class="facts"><h2>AI 추천 기록</h2><p>출처 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer">GenRank.com</a> · 한국어 전국 · ${fmt(data.week)} 측정 주</p>
+ <p>AI 6곳의 각 답변에서 순위 숫자가 가장 작은 브랜드를 하나씩 골랐어요. 공동 순위면 API 배열의 앞쪽을 씁니다. 실제 주문량이나 인기 순위와는 달라요.</p>
  ${ask.map(q=>{
  const i=data.questions.indexOf(q),opts=q.options,example=opts.find(o=>path==='/b/'+encodeURIComponent(o.slug)+'/')||[...opts].sort((a,b)=>(b.hits-b.first)-(a.hits-a.first))[0];
  return `<article><h3>${menu(i)} <a href="/q/${encodeURIComponent(q.slug)}/">${esc(q.text)}</a></h3>

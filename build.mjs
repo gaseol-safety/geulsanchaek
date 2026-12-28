@@ -2,13 +2,14 @@ import {createRequire} from 'node:module';
 import {mkdirSync,existsSync,copyFileSync,cpSync,writeFileSync,readFileSync} from 'node:fs';
 import {indexList} from './view.mjs'
 import {pic} from './worker.mjs'
-import {skyline,food} from './art.mjs';
+import {printStamps} from './art.mjs';
 const require=createRequire(import.meta.url);
 const {buildSync}=require('esbuild');
 const data=require('./edition.json');
 mkdirSync('dist/client',{recursive:true});mkdirSync('dist/server',{recursive:true});
-writeFileSync('art/sky.svg',skyline());writeFileSync('art/sky-phone.svg',skyline(true));for(let i=0;i<4;i++)writeFileSync('art/m'+i+'.svg',food(i));
-cpSync('art','dist/client/art',{recursive:true});
+printStamps();
+mkdirSync('dist/client/art',{recursive:true});
+for(const name of ['head.woff2','body.woff2','head-license.txt','body-license.txt','letter.webp','mark.svg','grain.svg',...Array.from({length:6},(_,i)=>'print'+i+'.svg')])copyFileSync('art/'+name,'dist/client/art/'+name);
 copyFileSync('style.css','dist/client/style.css')
 if(existsSync('demo.mp4'))copyFileSync('demo.mp4','dist/client/demo.mp4')
 if(existsSync('.openai/hosting.json')){

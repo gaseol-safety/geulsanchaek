@@ -1,6 +1,6 @@
 {
   "name": "neoji",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,6 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100",
-    "galmuri": "2.40.3",
     "esbuild": "0.28.2"
   }
 }

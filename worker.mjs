@@ -2,18 +2,18 @@ import {stored,archive,readWeekly} from './weekly.mjs';
 import {esc,indexList,bar,landing,facts,footer,btn,fmt} from './view.mjs';
 import seed from './edition.json' with {type:'json'};
 export const base='https://neoji.jssush728.chatgpt.site';
-export const pic=path=>'/og/'+(path==='/'?'home':path.slice(1,-1).replaceAll('/','-'))+'.png';
+export const pic=path=>'/og/'+(path==='/'?'home':path.slice(1,-1).replaceAll('/','-'))+'.jpg';
 export const safe=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 export function documentFor(d,[route,title,desc],site=base){
  const start=['/','/play/','/daily/'].includes(route);
  const canonical=site+route, image=site+(indexList(seed).some(r=>r[0]===route)?pic(route):pic('/'));
  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${esc(title)}</title>
- <meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#181234">
+ <meta name="description" content="${esc(desc)}"><meta name="theme-color" content="#f6f3eb">
  <link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${esc(title)}"><meta property="og:type" content="website"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image">
- <link href="/art/4.svg" rel="icon"><link rel="preload" as="font" type="font/woff2" crossorigin href="/art/font.woff2"><link rel="stylesheet" href="/style.css"></head>
+ <link href="/art/mark.svg" rel="icon"><link rel="preload" as="font" type="font/woff2" crossorigin href="/art/head.woff2"><link rel="stylesheet" href="/style.css"></head>
  <body class="${start?'home':'sheet'}">${bar()}<main tabindex="-1">${start?landing(d):'<div class="paper"><h1>'+esc(title.split(' | ')[0])+'</h1>'+btn('make','내 편지 그리기','primary')+facts(d,route,true)+'<a href="/">너지? 첫 화면</a></div>'}</main>
  <footer>${footer(d)}</footer>
- <dialog id="popup" aria-label="게임 안내"><div id="tools">${btn('close','닫기 ×','dismiss')}</div><div id="inside"></div></dialog><div id="toast" role="status"></div>
+ <dialog id="popup" aria-label="편지 안내"><div id="tools">${btn('close','닫기  ×','dismiss')}</div><div id="inside"></div></dialog><div id="toast" role="status"></div>
  <noscript>추리 게임은 자바스크립트를 켜면 할 수 있습니다. <a href="/q/${encodeURIComponent(d.questions[0].slug)}/">AI별 대표 답 보기</a></noscript>
  <script type="application/json" id="seed">${safe(d)}</script><script defer src="/app.js"></script></body></html>`
 }
@@ -39,7 +39,7 @@ export default {async fetch(req,env={}){
  const entries=indexList(d);
  if(raw==='/sitemap.xml')return send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.map(([p])=>'<url><loc>'+esc(site+p)+'</loc></url>').join('')+'</urlset>','application/xml');
  const entry=entries.find(([p])=>p===path);
- if(!entry)return send('<!doctype html><html lang="ko"><meta charset="utf-8"><title>너지?</title><p>이 주소는 이번 주 수사첩에 없어요.</p><a href="/">게임 시작하기</a></html>','text/html',404,'no-store');
+ if(!entry)return send('<!doctype html><html lang="ko"><meta charset="utf-8"><title>너지?</title><p>이 주소는 이번 주 기록에 없어요.</p><a href="/">첫 화면으로</a></html>','text/html',404,'no-store');
  return send(documentFor(d,entry,site))
 }};
 
