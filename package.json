@@ -1,0 +1,9 @@
+{
+  "name":"geulsanchaek",
+  "version":"1.0.0",
+  "private":true,
+  "dependencies":{"@napi-rs/canvas":"0.1.100"},
+  "type":"module",
+  "engines":{"node":">=20.12"},
+  "scripts":{"test":"node --test test/*.test.mjs","build":"node build.mjs","start":"node serve.mjs","refresh":"node refresh.mjs"}
+}

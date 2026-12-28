@@ -1,0 +1,12 @@
+{
+  "buildCommand":"node build.mjs",
+  "outputDirectory":"dist",
+  "cleanUrls": true,
+  "functions":{"api/edition.mjs":{"maxDuration":60}},
+  "headers":[{"source":"/(.*)","headers":[
+    {"key":"X-Content-Type-Options","value":"nosniff"},
+    {"key":"Referrer-Policy","value":"no-referrer"},
+    {"key":"Permissions-Policy","value":"geolocation=(), microphone=()"},
+    {"key":"Content-Security-Policy","value":"default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"}
+  ]}]
+}

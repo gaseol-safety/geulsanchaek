@@ -1,0 +1,161 @@
+{
+  "kind": "practice",
+  "week": "2026-12-27",
+  "categories": [
+    {
+      "key": "places-cafes",
+      "name": "카페 및 베이커리"
+    },
+    {
+      "key": "services-restaurant-brands",
+      "name": "외식 프랜차이즈"
+    }
+  ],
+  "brands": [
+    {
+      "name": "컴포즈커피",
+      "rank": 1,
+      "slug": "컴포즈커피",
+      "category": "places-cafes"
+    },
+    {
+      "name": "투썸",
+      "rank": 2,
+      "slug": "투썸",
+      "category": "places-cafes"
+    },
+    {
+      "name": "메가커피",
+      "rank": 3,
+      "slug": "메가커피",
+      "category": "places-cafes"
+    },
+    {
+      "name": "빽다방",
+      "rank": 4,
+      "slug": "빽다방",
+      "category": "places-cafes"
+    },
+    {
+      "name": "성심당",
+      "rank": 5,
+      "slug": "성심당",
+      "category": "places-cafes"
+    },
+    {
+      "name": "더벤티",
+      "rank": 6,
+      "slug": "더벤티",
+      "category": "places-cafes"
+    },
+    {
+      "name": "이성당",
+      "rank": 7,
+      "slug": "이성당",
+      "category": "places-cafes"
+    },
+    {
+      "name": "뚜레쥬르",
+      "rank": 8,
+      "slug": "뚜레쥬르",
+      "category": "places-cafes"
+    },
+    {
+      "name": "스타벅스",
+      "rank": 9,
+      "slug": "스타벅스",
+      "category": "places-cafes"
+    },
+    {
+      "name": "이디야",
+      "rank": 10,
+      "slug": "이디야",
+      "category": "places-cafes"
+    },
+    {
+      "name": "파리바게뜨",
+      "rank": 14,
+      "slug": "파리바게뜨",
+      "category": "places-cafes"
+    },
+    {
+      "name": "노티드",
+      "rank": 20,
+      "slug": "노티드",
+      "category": "places-cafes"
+    },
+    {
+      "name": "맘스터치",
+      "rank": 1,
+      "slug": "맘스터치",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "버거킹",
+      "rank": 2,
+      "slug": "버거킹",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "샐러디",
+      "rank": 3,
+      "slug": "샐러디",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "탕화쿵푸마라탕",
+      "rank": 5,
+      "slug": "탕화쿵푸마라탕",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "파파존스",
+      "rank": 8,
+      "slug": "파파존스",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "교촌치킨",
+      "rank": 9,
+      "slug": "교촌치킨",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "신전떡볶이",
+      "rank": 10,
+      "slug": "신전떡볶이",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "도미노피자",
+      "rank": 13,
+      "slug": "도미노피자",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "굽네치킨",
+      "rank": 14,
+      "slug": "굽네치킨",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "맥도날드",
+      "rank": 17,
+      "slug": "맥도날드",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "처갓집양념치킨",
+      "rank": 19,
+      "slug": "처갓집양념치킨",
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "피자스쿨",
+      "rank": 20,
+      "slug": "피자스쿨",
+      "category": "services-restaurant-brands"
+    }
+  ],
+  "questions": []
+}
