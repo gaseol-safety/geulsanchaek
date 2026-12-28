@@ -8,6 +8,7 @@ const {buildSync}=require('esbuild');
 const data=require('./edition.json');
 mkdirSync('dist/client',{recursive:true});mkdirSync('dist/server',{recursive:true});
 cpSync('public','dist/client',{recursive:true});
+await import('./model-assets.mjs');
 if(existsSync('.openai/hosting.json')){
  mkdirSync('dist/.openai',{recursive:true});copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
 }

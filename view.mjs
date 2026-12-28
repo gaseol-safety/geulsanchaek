@@ -10,11 +10,11 @@ export const wk=d=>`출처 ${link(root,'GenRank.com')} · ${d.week.replaceAll('-
 export const proof=c=>`<span class="source">${wk(c)} · ${ref('q',c.slug,c.label+' 질문')}</span>`;
 export const fmt=ms=>(Math.ceil(ms/10)/100).toFixed(2);
 export const ok=r=>r.stumble===0&&r.ms<=6000;
-export const verdict=r=>r.stumble?r.stumble+'줄에서 꼬임':ok(r)?'성공':'시간 초과';
+export const verdict=r=>r.stumble?r.stumble+'줄 불일치':ok(r)?'성공':'시간 초과';
 export function routeList(d){
  const routes=new Map();
  const add=(url,title,desc)=>{if(!routes.has(url))routes.set(url,[url,title,desc])};
- add('/','안 씹고 6초 | 이 주문 한 번에 읽을 수 있어?','실제 AI 추천 상호를 엮은 발음 대결. 6초 안에 읽고 친구에게 같은 주문으로 도전하세요.');
+ add('/','안 씹고 6초 | 이 주문 한 번에 읽을 수 있어?','AI가 직접 듣는 발음 대결. 6초 안에 읽고 친구에게 같은 주문으로 도전하세요.');
  add('/why/','어떻게 만든 주문일까? | 안 씹고 6초',explain);
  add(path('c',category),'외식 프랜차이즈 발음 대결 | 안 씹고 6초',d.items.map(c=>c.label).join(' · ')+' 추천에서 이름이 겹치는 상호를 찾습니다.');
  for(const c of d.items){
@@ -76,4 +76,4 @@ export function record(d,route,title){
  ${list.map(c=>`<h2><a href="${path('play',c.id)}">${c.label} 주문</a></h2><p class="example">${esc(c.lines.join(' '))}</p>${evidence(c,true)}<a href="${path('q',c.slug)}">질문별 기록</a>`).join('')}
  <h2>출처와 제작</h2><p>상호와 추천 순서는 GenRank.com API의 전국 측정 응답에서 가져왔습니다. 나머지 말장난은 직접 붙인 가상 주문이며 실제 메뉴나 가게 사이의 협업을 뜻하지 않습니다. 사진은 OpenAI 이미지 생성으로 연출했고 기획, 구현, 검증 및 영상 제작에 Codex를 사용했습니다. 글꼴은 <a href="/body-license.txt">Pretendard</a>입니다.</p></article>`;
 }
-export function rules(){return `<h2>6초 안에 주문하기</h2><p>시작을 누르고 네 줄을 순서대로 소리 내어 읽으세요. 마지막 말과 함께 ‘다 읽었어요’를 누르면 시간이 멈춥니다. 컴퓨터에서는 스페이스바도 됩니다.</p><p>틀리지 않았는지는 직접 고릅니다. 꼬였다면 처음 틀린 줄을 골라 보세요. 6초 초과는 시간 초과입니다. 허용 시간은 최대 30초입니다.</p><p>친구와 겨룰 때 ‘기록 올리기’를 누르면 기록과 틀린 줄 번호만 링크를 아는 사람에게 공개됩니다. 한 방은 24회까지, 7일 동안 열립니다. 한 사람도 여러 번 기록할 수 있습니다.</p><p>다시 듣고 싶을 때만 녹음을 켜세요. 음성은 이 기기에서만 재생·저장하고 다시 시작하거나 화면을 떠나면 임시 녹음을 지웁니다. 외부에 공유할 파일은 직접 선택하세요.</p>`}
+export function rules(){return `<h2>6초 안에 주문하기</h2><p>‘AI 발음 도전’으로 마이크를 켜고 타이머가 시작되면 주문을 소리 내 읽으세요. 마지막 말과 함께 ‘다 읽었어요’를 누르세요. 키보드에서는 스페이스바로 멈출 수 있어요.</p><p>6초 이내에 네 줄 모두 인식 문장과 일치하면 성공이에요. 화면에서 다르게 들린 말과 빠진 말을 짚어 줍니다. AI는 말한 내용을 글자로 바꿔 비교해요. 상호나 빠른 발음은 잘못 받아쓸 수 있어요. 억양은 채점하지 않아요.</p><p><b>기기 내 AI</b>는 처음 한 번 약 88MB를 받고 녹음과 분석을 기기 안에서 처리해요. 재도전하거나 떠나면 임시 녹음은 삭제돼요. <a href="/ko-v1/licenses.txt">한국어 인식 모델과 라이선스</a></p><p>일부 브라우저는 빠른 인식도 지원해요. 선택하면 음성이 브라우저 제공사의 서비스로 전송될 수 있습니다.</p><p>친구에게 도전하려면 2분 안에 기록을 올리세요. 이때 인식 문장만 서버가 재채점하며 음성과 문장을 저장하지 않아요. 기록표에 순번, 시간과 첫 오류 줄을 표시해요. 한 방은 24회까지, 7일간 열립니다.</p><p>마이크 없는 연습과 파일 연습은 대결에 참여할 수 없어요. 한 번에 30초까지 읽을 수 있습니다.</p>`}

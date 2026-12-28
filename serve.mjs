@@ -4,6 +4,7 @@ import {resolve,sep,extname} from 'node:path'
 import {DatabaseSync} from 'node:sqlite';
 const local=new DatabaseSync(':memory:');
 local.exec(readFileSync('drizzle/0000_twist.sql','utf8'));
+local.exec(readFileSync('drizzle/0001_voice.sql','utf8'));
 export const DB={prepare(sql){
  const stmt=local.prepare(sql);
  const run=(...a)=>({first:()=>stmt.get(...a),all:()=>({results:stmt.all(...a)}),run:()=>({meta:stmt.run(...a)})});
@@ -15,7 +16,7 @@ const assets={fetch(req){
  let path;try{path=resolve(root,'.'+decodeURIComponent(new URL(req.url).pathname))}catch{}
  if(!path||!path.startsWith(root+sep)||!existsSync(path)||!statSync(path).isFile())return new Response('Missing',{status:404});
  const type={'.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.js':'text/javascript','.css':'text/css','.txt':'text/plain','.mp4':'video/mp4'}[extname(path)];
- return new Response(readFileSync(path),{headers:{'Content-Type':type||'application/octet-stream','Cache-Control':'no-store'}})
+ return new Response(readFileSync(path),{headers:{'Content-Type':type||(path.endsWith('.wasm')?'application/wasm':'application/octet-stream'),'Cache-Control':'no-store'}})
 }};
 const port=Number(process.env.PORT||4639);
 createServer(async(req,res)=>{
