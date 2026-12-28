@@ -1,0 +1,228 @@
+{
+  "week": "2026-12-27",
+  "questions": [
+    {
+      "slug": "travel-attractions-best-general-3",
+      "text": "야경 예쁜 명소 어디야?",
+      "models": [
+        {
+          "name": "Claude Haiku 5.5",
+          "found": [
+            {
+              "name": "서울스카이 전망대",
+              "slug": "서울스카이-전망대",
+              "rank": 1
+            },
+            {
+              "name": "세빛섬",
+              "slug": "세빛섬",
+              "rank": 2
+            }
+          ],
+          "total": 10
+        },
+        {
+          "name": "Gemini 3.5 Flash-Lite",
+          "found": [
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 1
+            },
+            {
+              "name": "DDP",
+              "slug": "ddp",
+              "rank": 3
+            },
+            {
+              "name": "낙산공원",
+              "slug": "낙산공원",
+              "rank": 4
+            },
+            {
+              "name": "반포한강공원",
+              "slug": "반포한강공원",
+              "rank": 5
+            }
+          ],
+          "total": 14
+        },
+        {
+          "name": "GPT-6 Luna",
+          "found": [
+            {
+              "name": "낙산공원",
+              "slug": "낙산공원",
+              "rank": 1
+            },
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 2
+            },
+            {
+              "name": "한강 공원",
+              "slug": "한강-공원",
+              "rank": 3
+            }
+          ],
+          "total": 3
+        },
+        {
+          "name": "Google AI Overviews",
+          "found": [
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 1
+            },
+            {
+              "name": "낙산공원",
+              "slug": "낙산공원",
+              "rank": 2
+            }
+          ],
+          "total": 9
+        },
+        {
+          "name": "Naver AI Tab",
+          "found": [
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 1
+            },
+            {
+              "name": "반포한강공원",
+              "slug": "반포한강공원",
+              "rank": 2
+            }
+          ],
+          "total": 7
+        },
+        {
+          "name": "Naver AI Briefing",
+          "found": [
+            {
+              "name": "Eungbongsan Palgakjeong",
+              "slug": "eungbongsan-palgakjeong",
+              "rank": 2
+            },
+            {
+              "name": "DDP",
+              "slug": "ddp",
+              "rank": 3
+            }
+          ],
+          "total": 10
+        }
+      ]
+    },
+    {
+      "slug": "travel-attractions-best-general-4",
+      "text": "데이트하기 좋은 명소 추천해 줘",
+      "models": [
+        {
+          "name": "Claude Haiku 5.5",
+          "found": [
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 1
+            },
+            {
+              "name": "롯데월드타워",
+              "slug": "롯데월드타워",
+              "rank": 3
+            }
+          ],
+          "total": 6
+        },
+        {
+          "name": "Gemini 3.5 Flash-Lite",
+          "found": [
+            {
+              "name": "서울숲",
+              "slug": "서울숲",
+              "rank": 2
+            },
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 7
+            },
+            {
+              "name": "반포한강공원",
+              "slug": "반포한강공원",
+              "rank": 11
+            },
+            {
+              "name": "세빛섬",
+              "slug": "세빛섬",
+              "rank": 12
+            }
+          ],
+          "total": 24
+        },
+        {
+          "name": "GPT-6 Luna",
+          "found": [
+            {
+              "name": "서울숲",
+              "slug": "서울숲",
+              "rank": 1
+            }
+          ],
+          "total": 2
+        },
+        {
+          "name": "Google AI Overviews",
+          "found": [
+            {
+              "name": "낙산공원",
+              "slug": "낙산공원",
+              "rank": 7
+            },
+            {
+              "name": "N서울타워",
+              "slug": "n서울타워",
+              "rank": 8
+            },
+            {
+              "name": "서울스카이 전망대",
+              "slug": "서울스카이-전망대",
+              "rank": 9
+            },
+            {
+              "name": "롯데월드타워",
+              "slug": "롯데월드타워",
+              "rank": 10
+            },
+            {
+              "name": "Eungbongsan Palgakjeong",
+              "slug": "eungbongsan-palgakjeong",
+              "rank": 15
+            }
+          ],
+          "total": 21
+        },
+        {
+          "name": "Naver AI Tab",
+          "found": [],
+          "total": 0
+        },
+        {
+          "name": "Naver AI Briefing",
+          "found": [
+            {
+              "name": "한강 공원",
+              "slug": "한강-공원",
+              "rank": 5
+            }
+          ],
+          "total": 15
+        }
+      ]
+    }
+  ]
+}

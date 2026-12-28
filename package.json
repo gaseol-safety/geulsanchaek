@@ -1,0 +1,22 @@
+{
+  "name": "moonframe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sky": "node sky.cjs",
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "refresh": "node sync.mjs"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "esbuild": "0.28.2"
+  }
+}

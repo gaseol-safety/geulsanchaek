@@ -1,0 +1,125 @@
+{
+  "targets": [
+    {
+      "id": "n",
+      "name": "N서울타워",
+      "slugs": [
+        "n서울타워"
+      ],
+      "lat": 37.551216,
+      "lon": 126.988276,
+      "h": 479.7,
+      "ref": "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower",
+      "top": 0.4446,
+      "x": 0.501,
+      "height": 236.7,
+      "size": 0.265
+    },
+    {
+      "id": "l",
+      "name": "롯데월드타워",
+      "slugs": [
+        "롯데월드타워",
+        "서울스카이-전망대"
+      ],
+      "lat": 37.51255,
+      "lon": 127.10268,
+      "h": 570,
+      "ref": "https://mapcarta.com/N12520558001",
+      "top": 0.4518,
+      "x": 0.5016,
+      "height": 555,
+      "size": 0.5
+    }
+  ],
+  "spots": [
+    {
+      "id": "e",
+      "name": "응봉산 팔각정",
+      "slugs": [
+        "eungbongsan-palgakjeong"
+      ],
+      "lat": 37.5476,
+      "lon": 127.0299,
+      "h": 95.5,
+      "ref": "https://mapcarta.com/N2668327734"
+    },
+    {
+      "id": "b",
+      "name": "반포한강공원 잔디밭",
+      "slugs": [
+        "반포한강공원"
+      ],
+      "lat": 37.51321,
+      "lon": 127.00205,
+      "h": 11.5,
+      "ref": "https://mapcarta.com/ko/W919393791"
+    },
+    {
+      "id": "v",
+      "name": "세빛섬",
+      "slugs": [
+        "세빛섬"
+      ],
+      "lat": 37.51222,
+      "lon": 126.99525,
+      "h": 13,
+      "ref": "https://en.wikipedia.org/wiki/Sebitseom"
+    },
+    {
+      "id": "t",
+      "name": "뚝섬한강공원",
+      "slugs": [
+        "한강-공원"
+      ],
+      "lat": 37.53,
+      "lon": 127.06869,
+      "h": 11.5,
+      "ref": "https://mapcarta.com/W172203046"
+    },
+    {
+      "id": "y",
+      "name": "여의도한강공원",
+      "slugs": [
+        "한강-공원"
+      ],
+      "lat": 37.52773,
+      "lon": 126.93297,
+      "h": 11.5,
+      "ref": "https://mapcarta.com/N4856081121"
+    },
+    {
+      "id": "f",
+      "name": "서울숲",
+      "slugs": [
+        "서울숲"
+      ],
+      "lat": 37.5443,
+      "lon": 127.0415,
+      "h": 11.5,
+      "ref": "https://mapcarta.com/25946642"
+    },
+    {
+      "id": "k",
+      "name": "낙산공원",
+      "slugs": [
+        "낙산공원"
+      ],
+      "lat": 37.58055,
+      "lon": 127.00721,
+      "h": 120,
+      "ref": "https://mapcarta.com/W229027411"
+    },
+    {
+      "id": "d",
+      "name": "동대문디자인플라자",
+      "slugs": [
+        "ddp"
+      ],
+      "lat": 37.56744,
+      "lon": 127.00947,
+      "h": 27,
+      "ref": "https://mapcarta.com/Dongdaemun_Design_Plaza_R10647068"
+    }
+  ]
+}
