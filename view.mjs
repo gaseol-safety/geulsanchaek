@@ -27,33 +27,61 @@ export const cats=d=>d.categories.map(c=>ext('c',c.key,esc(c.name))).join(' · '
 export const catName=(d,k)=>d.categories.find(c=>c.key===k)?.name||k;
 export function scopeOf(d,mode) {
  const list=cleaned(d.brands), q=d.questions?.find(x=>x.slug===mode);
+ if(mode?.startsWith('brand:'))return list.filter(b=>b.slug===mode.slice(6));
  return !mode ? list : q? list.filter(b=>q.hits[b.slug]>0):list.filter(b=>b.category===mode);
 }
 export function topics(d,mode) {
  return [['','전체'],...d.categories.map((c,i)=>[c.key,i?'외식':'카페']),...(d.questions||[]).map(q=>[q.slug,q.label])].map(([key,label])=>`<button type="button" data-mode="${esc(key)}" aria-pressed="${mode===key}">${esc(label)}</button>`).join('');
 }
 export function evidence(d,mode){
+ if(mode?.startsWith('brand:')){
+  const b=scopeOf(d,mode)[0];
+  return b?sourceFor(d,b):'이번 주에는 이 간판이 없어요.';
+ }
  const q=d.questions?.find(x=>x.slug===mode);
  return (q ? ext('q',q.slug,esc(q.text))+' · 응답 '+q.answers+'건' : mode?ext('c',mode,esc(catName(d,mode))):cats(d))+' <span class="date">'+statusText(d)+'</span>';
 }
 export function sourceFor(d,b,mode=''){
  const q=d.questions?.find(x=>x.slug===mode);
- return '<span class="byline">'+ext('e',b.slug,esc(b.name))+' · '+ext('c',b.category,esc(catName(d,b.category))+' '+b.rank+'위')+(q?' · '+ext('q',q.slug,q.label+' '+q.hits[b.slug]+'/'+q.answers+'건'):'')+' <span class="date">'+statusText(d)+'</span></span>';
+ return '<span class="byline">'+ext('e',b.slug,esc(b.name))+' · '+ext('c',b.category,esc(catName(d,b.category))+' '+b.rank+'위')+(q?' · '+ext('q',q.slug,esc(q.label)+' '+q.hits[b.slug]+'/'+q.answers+'건'):'')+' <span class="date">'+statusText(d)+'</span></span>';
 }
-export const examples=['하루','나비','사랑','민지','지우','아빠','엄마','바다','소라','봄','별','우주','강아지','토끼','노을','고마워','하늘','다온','우리','다람쥐'];
+export const examples=['하루','나비','사랑','민지','지우','아빠','엄마','바다','소라','봄','별','우주','강아지','토끼','노을','고마워','하늘','다온','우리','다람쥐','공룡','새해'];
 export function stats(pool,part){return pool.filter(b=>decompose(b.name).some(l=>l.parts.includes(part)))}
 export function choose(d,mode){
  let pool=scopeOf(d,mode);
  const ok=examples.filter(x=>solve(x,pool).possible);
  return [...ok.filter(x=>solve(x,pool).stops.length===2),...ok.filter(x=>solve(x,pool).stops.length!==2),...examples.filter(x=>!ok.includes(x))].slice(0,3);
 }
+// Compare the same word across two actual question cohorts. Never assume a winner.
+export function discovery(d) {
+ if(d.kind!=='api'||d.questions?.length!==2)return;
+ const groups=d.questions.map(q=>({q,pool:scopeOf(d,q.slug)}));
+ if(groups.some(g=>!g.pool.length))return;
+ const winter=/-(12|01)-/.test(d.week);
+ for(const sample of [...(winter?['새해']:[]),'햇살','사랑','별','소풍','꽃','지우','하루','강아지']){
+  const results=groups.map(g=>({...g,plan:solve(sample,g.pool)}));
+  const win=results.find(g=>g.plan.possible&&g.plan.stops.length===2);
+  const miss=results.find(g=>g.plan.missing.length===1);
+  if(!win||!miss)continue;
+  const part=miss.plan.missing[0], unique=stats(win.pool,part);
+  if(unique.length===1)return {sample,win,miss,part,only:unique[0]};
+ }
+}
 export function fact(d,mode) {
+ const trick=!mode&&discovery(d);
+ if(trick){
+  const {sample,win,miss,part,only}=trick;
+  return `<div class="bigletter" aria-hidden="true">${part}</div><div class="finding"><b>${esc(miss.q.label)} 간판 ${miss.pool.length}개로 안 되는 ‘${sample}’, ${esc(win.q.label)} 간판 2개면 돼요!</b>
+  <p>${ext('q',miss.q.slug,esc(miss.q.label)+' 후보 '+miss.pool.length+'개')}엔 ‘${part}’이 없어요. ${ext('q',win.q.slug,esc(win.q.label)+' 후보 '+win.pool.length+'개')} 중에는 ${ext('e',only.slug,esc(only.name))} 딱 한 곳에 있어요.</p>
+  <div class="byline">GenRank.com API · 질문별 AI 응답 ${miss.q.answers}건과 ${win.q.answers}건 · ${statusText(d)}</div></div>
+  <button class="go" data-challenge="${esc(win.q.slug)}" data-word="${sample}">${esc(win.q.label)} 간판으로 ${sample} 찾기 ${icon('next')}</button>`;
+ }
  const pool=scopeOf(d,mode);
  if(!pool.length) return '<p>이 주에 겹치는 한글 간판이 없어요. 전체 간판으로 산책해 보세요.</p>';
  const sample=choose(d,mode)[0], r=solve(sample,pool);
  const p=r.targets.map(part=>({part,found:stats(pool,part)})).sort((a,b)=>a.found.length-b.found.length)[0];
  return `<div class="bigletter" aria-hidden="true">${p.part}</div><div class="finding"><b>‘${sample}’에서 가장 찾기 힘든 모양은 ‘${p.part}’</b>
- <p>간판 ${pool.length}개 중 ${p.found.length}개에서 ${p.found.length?'찾았어요.':'찾을 수 있어요.'} ${p.found.slice(0,2).map(b=>ext('e',b.slug,esc(b.name))).join(', ')}${p.found.length?' 등에서 찾아보세요.':''}</p>
+ <p>간판 ${pool.length}개 중 ${p.found.length}개에서 찾았어요. ${p.found.slice(0,2).map(b=>ext('e',b.slug,esc(b.name))).join(', ')}${p.found.length?(p.found.length>2?' 등에서':'에서')+' 찾아보세요.':''}</p>
  <div class="byline">${evidence(d,mode)}</div></div><button class="go" data-word="${sample}">${sample} 찾기 ${icon('next')}</button>`;
 }
 export function home(d,ctx={},offline=false){
@@ -67,7 +95,7 @@ export function home(d,ctx={},offline=false){
  <div class="start"><form id="wordform" novalidate><label class="sr" for="word">찾을 이름 또는 낱말, 한글 한 자부터 네 자</label>
  <input id="word" placeholder="이름이나 낱말을 적어요" autocomplete="off" spellcheck="false" maxlength="10" value="${esc(ctx.word||'')}"><button class="primary" type="submit">산책 시작 ${icon('next')}</button></form>
  <div id="warn" role="alert"></div><div class="samples"><span>바로 해보기</span>${choices.map(x=>'<button data-word="'+x+'">'+x+'</button>').join('')}</div></div></section>
- ${b?`<section class="fact"><div class="bigletter">${decompose(b.name)[0]?.parts[0]||''}</div><div class="finding"><b>${esc(b.name)} 간판에서 모을 수 있는 모양</b><p>${[...new Set(decompose(b.name).flatMap(x=>x.parts))].join(' · ')}</p>${sourceFor(d,b)}</div><button data-word="${decompose(b.name)[0]?.char}" class="go">첫 글자 놀이 ${icon('next')}</button></section>`:`<section class="fact" id="fact">${fact(d,mode)}</section>`}
+ ${b?`<section class="fact"><div class="bigletter">${decompose(b.name)[0]?.parts[0]||''}</div><div class="finding"><b>${esc(b.name)} 간판에서 모을 수 있는 모양</b><p>${[...new Set(decompose(b.name).flatMap(x=>x.parts))].join(' · ')}</p>${sourceFor(d,b)}</div><button data-challenge="brand:${esc(b.slug)}" data-word="${decompose(b.name)[0]?.char}" class="go">첫 글자 놀이 ${icon('next')}</button></section>`:`<section class="fact" id="fact">${fact(d,mode)}</section>`}
  <details class="catalog"><summary>이번 주 간판과 놀이 기준</summary><div class="inside">${catalog(d,offline)}</div></details>`;
 }
 export function catalog(d,offline){

@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS walk_edition (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  body TEXT NOT NULL,
+  checked_at INTEGER NOT NULL,
+  due_at INTEGER NOT NULL,
+  message TEXT NOT NULL
+);

@@ -1,0 +1,625 @@
+{
+  "kind": "api",
+  "week": "2026-12-27",
+  "categories": [
+    {
+      "key": "places-cafes",
+      "name": "카페 및 베이커리"
+    },
+    {
+      "key": "services-restaurant-brands",
+      "name": "외식 프랜차이즈"
+    }
+  ],
+  "brands": [
+    {
+      "name": "컴포즈커피",
+      "slug": "컴포즈커피",
+      "rank": 1,
+      "category": "places-cafes"
+    },
+    {
+      "name": "투썸",
+      "slug": "투썸",
+      "rank": 2,
+      "category": "places-cafes"
+    },
+    {
+      "name": "메가커피",
+      "slug": "메가커피",
+      "rank": 3,
+      "category": "places-cafes"
+    },
+    {
+      "name": "빽다방",
+      "slug": "빽다방",
+      "rank": 4,
+      "category": "places-cafes"
+    },
+    {
+      "name": "성심당",
+      "slug": "성심당",
+      "rank": 5,
+      "category": "places-cafes"
+    },
+    {
+      "name": "더벤티",
+      "slug": "더벤티",
+      "rank": 6,
+      "category": "places-cafes"
+    },
+    {
+      "name": "이성당",
+      "slug": "이성당",
+      "rank": 7,
+      "category": "places-cafes"
+    },
+    {
+      "name": "뚜레쥬르",
+      "slug": "뚜레쥬르",
+      "rank": 8,
+      "category": "places-cafes"
+    },
+    {
+      "name": "스타벅스",
+      "slug": "스타벅스",
+      "rank": 9,
+      "category": "places-cafes"
+    },
+    {
+      "name": "이디야",
+      "slug": "이디야",
+      "rank": 10,
+      "category": "places-cafes"
+    },
+    {
+      "name": "메가엠지씨커피",
+      "slug": "메가엠지씨커피",
+      "rank": 11,
+      "category": "places-cafes"
+    },
+    {
+      "name": "삼송빵집",
+      "slug": "삼송빵집",
+      "rank": 12,
+      "category": "places-cafes"
+    },
+    {
+      "name": "폴바셋",
+      "slug": "폴바셋",
+      "rank": 13,
+      "category": "places-cafes"
+    },
+    {
+      "name": "파리바게뜨",
+      "slug": "파리바게뜨",
+      "rank": 14,
+      "category": "places-cafes"
+    },
+    {
+      "name": "블루보틀",
+      "slug": "블루보틀",
+      "rank": 15,
+      "category": "places-cafes"
+    },
+    {
+      "name": "테라로사",
+      "slug": "테라로사",
+      "rank": 16,
+      "category": "places-cafes"
+    },
+    {
+      "name": "맘모스베이커리",
+      "slug": "맘모스베이커리",
+      "rank": 17,
+      "category": "places-cafes"
+    },
+    {
+      "name": "태극당",
+      "slug": "태극당",
+      "rank": 18,
+      "category": "places-cafes"
+    },
+    {
+      "name": "디저트39",
+      "slug": "디저트39",
+      "rank": 19,
+      "category": "places-cafes"
+    },
+    {
+      "name": "노티드",
+      "slug": "노티드",
+      "rank": 20,
+      "category": "places-cafes"
+    },
+    {
+      "name": "할리스",
+      "slug": "할리스",
+      "rank": 21,
+      "category": "places-cafes"
+    },
+    {
+      "name": "텐퍼센트스페셜티커피",
+      "slug": "텐퍼센트스페셜티커피",
+      "rank": 22,
+      "category": "places-cafes"
+    },
+    {
+      "name": "스타벅스 리저브",
+      "slug": "스타벅스-리저브",
+      "rank": 23,
+      "category": "places-cafes"
+    },
+    {
+      "name": "풍년제과",
+      "slug": "풍년제과",
+      "rank": 24,
+      "category": "places-cafes"
+    },
+    {
+      "name": "문지리535",
+      "slug": "문지리535",
+      "rank": 25,
+      "category": "places-cafes"
+    },
+    {
+      "name": "궁전제과",
+      "slug": "궁전제과",
+      "rank": 26,
+      "category": "places-cafes"
+    },
+    {
+      "name": "테라로사 강남점",
+      "slug": "테라로사-강남점",
+      "rank": 27,
+      "category": "places-cafes"
+    },
+    {
+      "name": "옵스",
+      "slug": "옵스",
+      "rank": 28,
+      "category": "places-cafes"
+    },
+    {
+      "name": "매머드익스프레스",
+      "slug": "매머드익스프레스",
+      "rank": 29,
+      "category": "places-cafes"
+    },
+    {
+      "name": "런던 베이글 뮤지엄",
+      "slug": "런던-베이글-뮤지엄",
+      "rank": 30,
+      "category": "places-cafes"
+    },
+    {
+      "name": "프릳츠 커피",
+      "slug": "프릳츠-커피",
+      "rank": 31,
+      "category": "places-cafes"
+    },
+    {
+      "name": "커피리브레",
+      "slug": "커피리브레",
+      "rank": 32,
+      "category": "places-cafes"
+    },
+    {
+      "name": "엘카페 커피 로스터스",
+      "slug": "엘카페-커피-로스터스",
+      "rank": 33,
+      "category": "places-cafes"
+    },
+    {
+      "name": "히떼로스터리 광안점",
+      "slug": "히떼로스터리-광안점",
+      "rank": 34,
+      "category": "places-cafes"
+    },
+    {
+      "name": "포레스트아웃팅스",
+      "slug": "포레스트아웃팅스",
+      "rank": 35,
+      "category": "places-cafes"
+    },
+    {
+      "name": "코롬방제과",
+      "slug": "코롬방제과",
+      "rank": 36,
+      "category": "places-cafes"
+    },
+    {
+      "name": "나무사이로",
+      "slug": "나무사이로",
+      "rank": 37,
+      "category": "places-cafes"
+    },
+    {
+      "name": "설빙",
+      "slug": "설빙",
+      "rank": 38,
+      "category": "places-cafes"
+    },
+    {
+      "name": "포레스트 아웃팅스 (인천 송도점)",
+      "slug": "포레스트-아웃팅스-인천-송도점",
+      "rank": 39,
+      "category": "places-cafes"
+    },
+    {
+      "name": "루브레드",
+      "slug": "루브레드",
+      "rank": 40,
+      "category": "places-cafes"
+    },
+    {
+      "name": "하삼동커피",
+      "slug": "하삼동커피",
+      "rank": 41,
+      "category": "places-cafes"
+    },
+    {
+      "name": "만동제과",
+      "slug": "만동제과",
+      "rank": 42,
+      "category": "places-cafes"
+    },
+    {
+      "name": "모모스커피",
+      "slug": "모모스커피",
+      "rank": 43,
+      "category": "places-cafes"
+    },
+    {
+      "name": "칼리오페",
+      "slug": "칼리오페",
+      "rank": 44,
+      "category": "places-cafes"
+    },
+    {
+      "name": "센터커피",
+      "slug": "센터커피",
+      "rank": 45,
+      "category": "places-cafes"
+    },
+    {
+      "name": "어니언 안국",
+      "slug": "어니언-안국",
+      "rank": 46,
+      "category": "places-cafes"
+    },
+    {
+      "name": "동양염전베이커리카페",
+      "slug": "동양염전베이커리카페",
+      "rank": 47,
+      "category": "places-cafes"
+    },
+    {
+      "name": "안스베이커리",
+      "slug": "안스베이커리",
+      "rank": 48,
+      "category": "places-cafes"
+    },
+    {
+      "name": "매머드커피",
+      "slug": "매머드커피",
+      "rank": 49,
+      "category": "places-cafes"
+    },
+    {
+      "name": "의정부 아나키아 (ANATKH)",
+      "slug": "의정부-아나키아-anatkh",
+      "rank": 50,
+      "category": "places-cafes"
+    },
+    {
+      "name": "맘스터치",
+      "slug": "맘스터치",
+      "rank": 1,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "버거킹",
+      "slug": "버거킹",
+      "rank": 2,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "샐러디",
+      "slug": "샐러디",
+      "rank": 3,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "탕화쿵푸마라탕",
+      "slug": "탕화쿵푸마라탕",
+      "rank": 5,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "동대문 엽기떡볶이",
+      "slug": "동대문-엽기떡볶이",
+      "rank": 7,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "파파존스",
+      "slug": "파파존스",
+      "rank": 8,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "교촌치킨",
+      "slug": "교촌치킨",
+      "rank": 9,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "신전떡볶이",
+      "slug": "신전떡볶이",
+      "rank": 10,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "가장맛있는족발",
+      "slug": "가장맛있는족발",
+      "rank": 12,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "도미노피자",
+      "slug": "도미노피자",
+      "rank": 13,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "굽네치킨",
+      "slug": "굽네치킨",
+      "rank": 14,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "청년다방 (떡볶이 프랜차이즈)",
+      "slug": "청년다방-떡볶이-프랜차이즈",
+      "rank": 15,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "라화쿵푸",
+      "slug": "라화쿵푸",
+      "rank": 16,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "맥도날드",
+      "slug": "맥도날드",
+      "rank": 17,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "마왕족발",
+      "slug": "마왕족발",
+      "rank": 18,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "처갓집양념치킨",
+      "slug": "처갓집양념치킨",
+      "rank": 19,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "피자스쿨",
+      "slug": "피자스쿨",
+      "rank": 20,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "원할머니 보쌈족발",
+      "slug": "원할머니-보쌈족발",
+      "rank": 21,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "60계치킨",
+      "slug": "60계치킨",
+      "rank": 22,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "피자헛",
+      "slug": "피자헛",
+      "rank": 23,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "춘리마라탕",
+      "slug": "춘리마라탕",
+      "rank": 24,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "노랑통닭",
+      "slug": "노랑통닭",
+      "rank": 25,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "배떡",
+      "slug": "배떡",
+      "rank": 26,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "소림마라",
+      "slug": "소림마라",
+      "rank": 27,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "라홍방마라탕",
+      "slug": "라홍방마라탕",
+      "rank": 28,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "더맛있는족발보쌈",
+      "slug": "더맛있는족발보쌈",
+      "rank": 29,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "롯데리아",
+      "slug": "롯데리아",
+      "rank": 30,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "마라공방",
+      "slug": "마라공방",
+      "rank": 31,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "족발야시장",
+      "slug": "족발야시장",
+      "rank": 32,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "반올림피자",
+      "slug": "반올림피자",
+      "rank": 33,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "포케올데이",
+      "slug": "포케올데이",
+      "rank": 34,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "두끼",
+      "slug": "두끼",
+      "rank": 35,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "파이브가이즈",
+      "slug": "파이브가이즈",
+      "rank": 37,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "슬로우캘리",
+      "slug": "슬로우캘리",
+      "rank": 38,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "우리할매떡볶이",
+      "slug": "우리할매떡볶이",
+      "rank": 39,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "페리카나",
+      "slug": "페리카나",
+      "rank": 40,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "한솥도시락",
+      "slug": "한솥도시락",
+      "rank": 41,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "청년피자",
+      "slug": "청년피자",
+      "rank": 42,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "피자알볼로",
+      "slug": "피자알볼로",
+      "rank": 43,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "노모어피자",
+      "slug": "노모어피자",
+      "rank": 44,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "프레퍼스 다이어트 푸드",
+      "slug": "프레퍼스-다이어트-푸드",
+      "rank": 45,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "네네치킨",
+      "slug": "네네치킨",
+      "rank": 46,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "가마치통닭",
+      "slug": "가마치통닭",
+      "rank": 47,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "셰이크쉑",
+      "slug": "셰이크쉑",
+      "rank": 48,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "귀한족발",
+      "slug": "귀한족발",
+      "rank": 49,
+      "category": "services-restaurant-brands"
+    },
+    {
+      "name": "완미족발",
+      "slug": "완미족발",
+      "rank": 50,
+      "category": "services-restaurant-brands"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "cafes-best-general-5",
+      "label": "빵집",
+      "text": "빵 맛있는 베이커리 프랜차이즈 추천해 줘",
+      "answers": 6,
+      "hits": {
+        "뚜레쥬르": 5,
+        "파리바게뜨": 5,
+        "성심당": 3,
+        "이성당": 4,
+        "태극당": 1,
+        "삼송빵집": 4,
+        "루브레드": 1,
+        "맘모스베이커리": 1
+      }
+    },
+    {
+      "slug": "restaurant-brands-best-general-4",
+      "label": "떡볶이",
+      "text": "떡볶이 프랜차이즈 추천해 줘",
+      "answers": 6,
+      "hits": {
+        "동대문-엽기떡볶이": 5,
+        "두끼": 4,
+        "신전떡볶이": 5,
+        "청년다방-떡볶이-프랜차이즈": 5,
+        "배떡": 4,
+        "우리할매떡볶이": 3
+      }
+    }
+  ],
+  "fetchedAt": "2026-12-28T01:52:55.904Z"
+}

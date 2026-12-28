@@ -4,9 +4,9 @@ const base=JSON.parse(document.querySelector('#edition').textContent);
 let d=base.data, ctx=base.ctx, mode=ctx.mode||'', word='', excluded=[], played=[], current, found=new Set(), plan, photo=null, busy=false, pending, timer, toastTimer, fresh=0;
 const local=location.protocol==='file:';
 const savedKey='walk.mySigns.1';
-let chosen=[];
+let chosen=[],useLocalSelection=true;
 try{const a=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(a))chosen=d.brands.map(b=>b.slug).filter(s=>a.includes(s))}catch{}
-const available=()=>{const pool=scopeOf(d,mode);return chosen.length?pool.filter(b=>chosen.includes(b.slug)):pool};
+const available=()=>{const pool=scopeOf(d,mode);return useLocalSelection&&chosen.length?pool.filter(b=>chosen.includes(b.slug)):pool};
 function pickShops(){
  const pool=cleaned(d.brands);
  show('우리 동네 간판',`<p>산책길에 보이는 가게만 골라요. 아무것도 고르지 않으면 전체 간판을 써요.</p><div class="row"><button class="textbtn" data-action="clear">선택 해제</button><b id="picked"></b></div>
@@ -19,7 +19,7 @@ function shopDone(){
  const pool=cleaned(d.brands);
  chosen=Array.from(modal.querySelectorAll('input:checked'),n=>pool[Number(n.value)].slug);
  try{localStorage.setItem(savedKey,JSON.stringify(chosen))}catch{notice('지금 산책에만 적용했어요.')}
- modal.close();begin(word,'');
+ modal.close();begin(word,'',true);
 }
 const el=s=>document.querySelector(s);
 const archiveKey='walk.postcards.1';
@@ -45,10 +45,10 @@ function restart(){
  ctx={};word='';mode='';played=[];excluded=[];found.clear();photo=null;pending=null;
  main.innerHTML=home(d,{},local);swapAssets();topPage();
 }
-function begin(v,newMode=mode){
+function begin(v,newMode=mode,withSelection=true){
  const t=v.trim().normalize('NFC');
  if(!/^[가-힣]{1,4}$/.test(t)){if(el('#warn'))el('#warn').textContent='받침까지 완성된 한글로 한 자에서 네 자만 적어 주세요.';el('#word')?.focus();return}
- word=t;mode=newMode;played=[];excluded=[];pending=null;pick();
+ word=t;mode=newMode;useLocalSelection=withSelection;played=[];excluded=[];pending=null;pick();
 }
 function pick(){
  photo=null;found=new Set();const pool=available();
@@ -82,7 +82,7 @@ function stage(){
  <div class="statusline" aria-live="polite" id="feedback"></div>
  <div id="task"></div></div>`:`<div class="sheet"><h2>${plan.poolSize?'‘'+plan.missing.join(' · ')+'’이 없어요':'후보 간판이 없어요'}</h2><p class="explain">다른 주제의 간판도 살펴보거나 낱말을 바꿔 보세요. 없는 모양은 억지로 끼워 넣지 않아요.</p>
  <div class="actions">${excluded.length||mode||chosen.length?'<button class="primary" data-action="all">전체 간판으로 다시</button>':''}<button class="minor" data-action="home">다른 낱말 고르기</button></div></div>`;
- main.innerHTML=`<section class="play"><div class="pager"><button data-action="home">${icon('back')}낱말 바꾸기</button><button class="shops" data-action="shops">${icon('pin')}${chosen.length?'동네 간판 '+chosen.length+'개':'동네 간판 고르기'}</button><div class="filters">${topics(d,mode)}</div></div>
+ main.innerHTML=`<section class="play"><div class="pager"><button data-action="home">${icon('back')}낱말 바꾸기</button><button class="shops" data-action="shops">${icon('pin')}${useLocalSelection&&chosen.length?'동네 간판 '+chosen.length+'개':'동네 간판 고르기'}</button><div class="filters">${topics(d,mode)}</div></div>
  <div class="board">${puzzle}<div>${panel}
  <details class="gear"><summary>왜 이 간판일까요?</summary><p>${rare?'‘'+rare.p+'’ 모양은 후보 '+pool.length+'개 중 '+rare.qty+'개에 있어요. ':''}가장 적은 간판으로 모든 모양을 모으고, 수가 같으면 업종별 AI 추천 순위 합이 더 작은 조합을 골라요. 이미 찍은 간판은 남겨 둬요. 실제 지점이나 이동 거리는 계산하지 않아요.</p><div class="byline">${evidence(d,mode)}</div>
  ${targetOrder.map(({p,qty})=>'<p class="line"><b>'+p+' · '+qty+'개</b>　'+stats(pool,p).map(b=>ext('e',b.slug,esc(b.name))).join(' ')+' <span class="date">'+statusText(d)+'</span></p>').join('')}</details>
@@ -188,7 +188,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const a=b.dataset;
  if(a.action)acts[a.action]?.();
- if('word' in a)begin(a.word);
+ if('word' in a)begin(a.word,a.challenge||mode,!a.challenge);
  if('mode' in a&&mode!==a.mode)setTopic(a.mode);
  else if('mode' in a&&(!plan.possible)&&a.mode==='')begin(word,'');
  if('scope' in a||'brand' in a){ctx={mode:a.scope||'',brand:a.brand};mode=ctx.mode;main.innerHTML=home(d,ctx,true);swapAssets();topPage()}
