@@ -44,5 +44,5 @@ export function ics(e,url,now=Date.now()){
  const fold=line=>{
   let s='',n=0;for(const c of line){const w=new TextEncoder().encode(c).length;if(n+w>73){s+='\r\n ';n=1}n+=w;s+=c}return s;
  };
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoonFrame//KR//KO','BEGIN:VEVENT','UID:'+getId(e)+'@moonframe.jssush728.chatgpt.site','DTSTAMP:'+utc(now),'DTSTART:'+utc(e.unix*1000-900000),'DTEND:'+utc(e.unix*1000+600000),'SUMMARY:'+clean(tower(e.t).name+' 달 촬영 준비 · '+when(e.unix).time+' 예상'),'LOCATION:'+clean(spot(e.s).name+' 기준점'),'DESCRIPTION:'+clean(invite(e)+'\n'+placeHref(spot(e.s))+'\n'+url),'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:달 촬영 일정 확인','TRIGGER:-PT2H','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoonFrame//KR//KO','BEGIN:VEVENT','UID:'+getId(e)+'@moonframe.jssush728.chatgpt.site','DTSTAMP:'+utc(now),'DTSTART:'+utc(e.unix*1000-900000),'DTEND:'+utc(e.unix*1000+600000),'SUMMARY:'+clean(tower(e.t).name+' 달 약속 · '+when(e.unix).time+' 예상'),'LOCATION:'+clean(spot(e.s).name+' 기준점'),'DESCRIPTION:'+clean(invite(e)+'\n'+placeHref(spot(e.s))+'\n'+url),'URL:'+url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:달 약속을 확인하세요','TRIGGER:-PT2H','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
 }

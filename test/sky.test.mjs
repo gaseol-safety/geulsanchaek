@@ -137,11 +137,17 @@ function hourlyScan(pair) {
   return times;
 }
 
-// High western sight line, no alignments, low eastern sight line, many alignments.
-for (const id of ['n/d', 'n/b', 'l/y', 'l/d']) {
+// Reuse the independent hourly searches for the two evening comparisons.
+const scans = new Map();
+function crossings(id) {
+  if (!scans.has(id)) scans.set(id, hourlyScan(pairs.get(id)));
+  return scans.get(id);
+}
+
+for (const id of ['n/d', 'n/b', 'l/y', 'l/d', 'n/y', 'n/f']) {
   test('hourly crossings and bisection over the full period for ' + id, t => {
     const actual = rows.find(row => key(row.t, row.s) === id).events;
-    const expected = hourlyScan(pairs.get(id));
+    const expected = crossings(id);
     assert.equal(actual.length, expected.length);
     let maxSeconds = 0;
     expected.forEach((unix, i) => {
@@ -151,3 +157,28 @@ for (const id of ['n/d', 'n/b', 'l/y', 'l/d']) {
     t.diagnostic(JSON.stringify({ id, events: expected.length, maxSeconds }));
   });
 }
+
+test('first evening over the N Seoul Tower from Yeouido and Seoul Forest, KST civil dates', () => {
+  const from = Date.parse('2026-12-29T00:00:00+09:00') / 1000;
+  const until = from + 365 * 86400;
+  function first(id) {
+    const pair = pairs.get(id);
+    for (const unix of crossings(id)) {
+      if (unix < from || unix >= until) continue;
+      const kst = new Date((Math.round(unix / 60) * 60 + 9 * 3600) * 1000);
+      if (kst.getUTCHours() < 18 || kst.getUTCHours() >= 23) continue;
+      // Apply the horizontal-disc test at the precise crossing, before
+      // rounding the observation time to the minute for display.
+      const moon = horizon(pair, unix);
+      const radius = Math.asin(1737.4 / (moon.dist * A.KM_PER_AU)) * A.RAD2DEG;
+      if (Math.abs(difference(moon.lon, pair.bearing)) <= radius) return kst;
+    }
+    assert.fail('no qualifying evening for ' + id);
+  }
+  const yeouido = first('n/y');
+  const forest = first('n/f');
+  assert.equal(yeouido.toISOString().slice(0, 16), '2027-09-21T21:45');
+  assert.equal(forest.toISOString().slice(0, 16), '2027-02-11T22:08');
+  const day = date => Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+  assert.equal((day(yeouido) - day(forest)) / 86400000, 222);
+});

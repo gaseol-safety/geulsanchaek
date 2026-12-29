@@ -6,8 +6,8 @@ export function lunarMap(image,canvas){
  const g=canvas.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0);
  return {w,h,data:g.getImageData(0,0,w,h).data};
 }
-export function sphere(e,map,canvas){
- const n=340;canvas.height=canvas.width=n;
+export function sphere(e,map,canvas,n=340){
+ canvas.height=canvas.width=n;
  const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(n,n),p=pixels.data;
  const zsun=2*e.lit-1,xsun=(e.phase<=180?1:-1)*Math.sqrt(1-zsun*zsun);
  const tilt=(e.vy>0?-0.72:0.72),a=Math.cos(tilt),b=Math.sin(tilt);
